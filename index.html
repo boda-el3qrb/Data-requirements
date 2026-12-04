@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العقرب السندال | قواعد البيانات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a100a;--card:#2a1a10;--card2:#3a261a;--tx:#f3e6cf;--mut:#c4aa8a;--a:#e5bb68;--b:#c9973f;--ok:#2ec08a;--bad:#ff6b6b;--ln:#e5bb6638;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 0,#3d2616 0,transparent 45%),radial-gradient(circle at 90% 30%,#2e1c10 0,transparent 40%),var(--bg);color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.8;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1;max-width:1100px;margin:auto;padding:0 16px}
+.hero{text-align:center;padding:36px 0 18px;perspective:900px}
+.orb{width:130px;height:130px;margin:0 auto 10px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.orb i{position:absolute;inset:0;border:3px solid var(--a);border-radius:50%;box-shadow:0 0 22px var(--a),inset 0 0 22px var(--a)}
+.orb i:nth-child(2){transform:rotateY(60deg);border-color:var(--b)}.orb i:nth-child(3){transform:rotateY(120deg)}
+.orb b{position:absolute;inset:0;display:grid;place-items:center;font-size:62px;transform:translateZ(1px)}
+@keyframes spin{to{transform:rotateX(-12deg) rotateY(360deg)}}
+h1{font-size:clamp(32px,7vw,52px);font-weight:700;letter-spacing:.5px;margin:0;line-height:1.15;color:var(--a)}
+.sub{color:var(--mut);font-size:clamp(15px,3.6vw,20px);margin:4px 0 0}
+.sub b{color:var(--a)}
+.tabs{display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:var(--tx)}
+.tab,.chip{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 22px;font-weight:700;transition:.2s}
+.tab:hover,.chip:hover{transform:translateY(-3px)}
+.tab.on,.chip.on{background:linear-gradient(135deg,#4a2a14,#8b5a2b);color:#fff;border-color:#b8893b;box-shadow:0 8px 24px #6b3f1d55}
+section{display:none}section.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(16px) rotateX(8deg)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;perspective:1000px;margin-bottom:20px}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .2s;will-change:transform}
+.ch{position:relative;background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--ln);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 10px 26px #0005}
+.ch .n{display:block;font-size:34px;font-weight:900;color:var(--a);transform:translateZ(30px)}
+.ch span{font-weight:700;font-size:15px;transform:translateZ(18px);display:block}
+.ch.on{outline:2px solid var(--b);box-shadow:0 0 30px #b8893b88}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:22px;margin-bottom:24px}
+.panel{box-shadow:0 10px 30px #6b3f1d22;border-top:4px solid var(--b)}.panel h2{margin:0 0 8px;color:var(--a)}
+.panel li{margin:8px 0;font-size:17px}
+.panel ul{padding-inline-start:22px}
+.panel [contenteditable=true]{outline:2px dashed var(--b);border-radius:10px;padding:8px 8px 8px 8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sm{background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:6px 14px;font-size:14px}
+.ch.dn::after{content:"✓";position:absolute;top:8px;inset-inline-start:10px;background:var(--ok);color:#fff;width:24px;height:24px;border-radius:50%;line-height:24px;font-size:14px;transform:translateZ(30px)}
+.tip{background:#b8893b22;border-inline-start:4px solid var(--b);border-radius:10px;padding:8px 14px;margin:0 0 16px;font-weight:700}
+.viz{display:grid;gap:16px;margin-bottom:16px}.vr h4{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.fl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ar{color:var(--b);font-size:22px;font-weight:900}
+.sh{display:inline-grid;place-items:center;text-align:center;font-weight:700;font-size:14px;line-height:1.4;padding:10px 16px;min-width:88px;color:var(--tx);background:var(--card2);border:2px solid var(--b);transition:.2s;cursor:default}
+.sh small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.sh:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 8px 18px #6b3f1d33}
+.sh.oval{border-radius:999px;padding:10px 22px}.sh.rect{border-radius:8px}.sh.pill{border-radius:999px;background:var(--card)}
+.sh.diam{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:0;background:var(--b);color:#2a1708;min-width:120px;min-height:90px;padding:22px 30px}.sh.diam small,.sh.para small{color:#2a1708}
+.sh.para{clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);border:0;background:#dcbf85;color:#2a1708;padding:12px 30px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+select{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:9px 12px}
+.stats{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 0;margin-bottom:14px}
+.stats div.row{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
+.stats em{color:var(--a);font-style:normal}
+.pg{height:9px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:6px}
+.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--a));transition:width .4s}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px}
+.q .meta{font-size:13px;color:var(--mut);display:flex;gap:8px;margin-bottom:4px}
+.q .meta span{background:var(--card2);border-radius:8px;padding:0 10px}
+.q h3{margin:0 0 10px;font-size:18px;line-height:1.7}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--card2);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;transition:.15s}
+.opt:hover:not(:disabled){transform:translateX(-4px);border-color:var(--a)}
+.opt:disabled{cursor:default;color:var(--tx)}
+.opt.ok{background:#2ee59d33;border-color:var(--ok)}.opt.no{background:#ff4d6d33;border-color:var(--bad)}
+.ex{display:none;margin-top:10px;padding:10px 14px;border-radius:12px;background:#ffb31f1f;border-inline-start:4px solid var(--b)}
+.q.done .ex{display:block}
+.res{display:none;text-align:center;font-size:20px;font-weight:900;padding:18px;border-radius:18px;background:linear-gradient(135deg,#4a2a14,#8b5a2b);color:#f7e7c3;margin:14px 0}
+footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-bottom,0px));margin-top:30px;border-top:1px solid var(--ln)}
+.soc{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.soc a{color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:14px;display:flex;gap:8px;align-items:center;transition:.2s;box-shadow:0 6px 18px #0005}
+.soc a:hover{transform:translateY(-4px) scale(1.05)}
+.wa{background:#25d366}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.soc svg{width:22px;height:22px;fill:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="hero">
+  <div class="orb" aria-hidden="true"><i></i><i></i><i></i><b>🦂</b></div>
+  <h1>العقرب السندال</h1>
+  <p class="sub">قواعد البيانات · الفرقة الثالثة · <b>نظم معلومات إدارية</b></p>
+  <div class="tabs">
+    <button class="tab on" data-s="sum">📚 ملخصات الفصول</button>
+    <button class="tab" data-s="bank">🎯 بنك الأسئلة (100)</button>
+  </div>
+</header>
+<main>
+<section id="sum" class="on">
+  <div style="margin-bottom:14px;font-weight:700"><span id="prTx"></span><div class="pg"><i id="prBar"></i></div></div>
+  <div class="cards" id="chCards"></div>
+  <div class="panel">
+    <h2 id="chTitle"></h2>
+    <div class="tip" id="chTip"></div>
+    <div class="viz" id="chViz"></div>
+    <ul id="chList"></ul>
+    <div class="tools">
+      <button class="sm" id="doneBtn"></button>
+      <button class="sm" id="testBtn">🎯 اختبر نفسك في هذا الفصل</button>
+    </div>
+  </div>
+</section>
+<section id="bank">
+  <div class="stats">
+    <div class="row"><span>الأسئلة: <em id="sT">0</em></span><span>المُجاب: <em id="sA">0</em></span><span>الصحيح: <em id="sC">0</em></span><span>الدرجة: <em id="sP">0%</em></span></div>
+    <div class="pg"><i id="pg"></i></div>
+  </div>
+  <div class="bar" id="typeBar"></div>
+  <div class="bar"><select id="chSel"></select><button class="sm" id="reset">🔄 إعادة المحاولة</button></div>
+  <div class="res" id="res"></div>
+  <div id="qs"></div>
+</section>
+</main>
+<footer>
+  <b>تواصل معنا</b>
+  <div class="soc">
+    <a class="wa" href="https://wa.me/201117632401" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.300-5-4.500-.1-.2-1.200-1.600-1.200-3s.8-2.100 1-2.400c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.2.1.400 0 .600l-.4.600-.3.400c-.1.200-.3.400-.1.700.2.300.800 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.100.200.100.800-.1 1.500z"/></svg>واتساب</a>
+    <a class="fb" href="https://www.facebook.com/share/16VtQgW5rKn/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.700l.5-3.300h-3.200V8.600c0-1 .4-1.700 1.800-1.700h1.500V4a20 20 0 0 0-2.300-.1c-2.300 0-3.900 1.400-3.900 4v2.300H7.500V14h2.600v8z"/></svg>فيسبوك</a>
+    <a class="ig" href="https://www.instagram.com/xx__abn_sayed__xx?avpt=MWo3eWc2dHB3cG11eg==" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.500A4.500 4.500 0 1 1 7.500 12 4.500 4.500 0 0 1 12 7.500zm0 2A2.500 2.500 0 1 0 14.500 12 2.500 2.500 0 0 0 12 9.500zM17.300 5.800a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>إنستغرام</a>
+  </div>
+  <p style="color:var(--mut);margin:14px 0 0">🦂 العقرب السندال · واتساب: <bdi dir="ltr">+201117632401</bdi></p>
+</footer>
+
+<script>
+const CH=[
+{t:"مفاهيم في قواعد البيانات",s:[
+"قاعدة البيانات مجموعة منظمة من البيانات المترابطة تُخزَّن لاسترجاعها وتحديثها وإدارتها بسهولة.",
+"الأنواع: يدوية (Manual)، علائقية (Relational)، غير علائقية (Non-Relational)، هرمية (Hierarchy)، وشبكية (Network).",
+"من خصائصها: جداول قائمة على العلاقات، وعزل البيانات عن التطبيق، وأقل تكرار، والاتساق، ولغة استعلام، والأمن.",
+"النموذج العلائقي (The Relational Model) يخزن البيانات في جداول صفوفها سجلات وأعمدتها حقول.",
+"نموذج الكيان والعلاقة (Entity Relationship Model) يصف الكيانات وخصائصها والعلاقات بينها قبل بناء القاعدة.",
+"أنواع العلاقات: واحد إلى واحد (1:1)، واحد إلى متعدد (1:N)، ومتعدد إلى متعدد (N:M).",
+"المفتاح الأساسي (PK) يميز كل سجل، والمفتاح الأجنبي (FK) يربط الجدول الفرعي بالجدول الرئيسي.",
+"مثال 1:N: جدول الأقسام (كود القسم PK) وجدول الطلبة (رقم القسم FK): القسم الواحد له طلاب كثيرون."]},
+{t:"تطبيع البيانات",s:[
+"التطبيع (Database Normalization) تحويل العلاقات إلى شكل طبيعي لتقليل التكرار والتخلص من الضوضاء.",
+"مشاكل عدم التطبيع: استهلاك مساحة التخزين ووقت إدخال البيانات، وأخطاء التعديل والحذف والإدخال.",
+"الاعتماد الجزئي: اعتماد حقل غير مفتاحي على جزء من المفتاح الأساسي المركب.",
+"الاعتماد الانتقالي: اعتماد حقل غير مفتاحي على حقل غير مفتاحي آخر.",
+"الشكل صفر 0NF: علاقة غير طبيعية فيها مجموعات متكررة. و1NF يخلو من المجموعات المتكررة.",
+"2NF: العلاقة في 1NF ولا تحتوي اعتماداً جزئياً، ويتم ذلك بتقسيمها إلى علاقتين أو أكثر.",
+"3NF: العلاقة في 2NF ولا تحتوي اعتماداً انتقالياً، وتسمى علاقة طبيعية (Normalized).",
+"BCNF أشمل من 3NF، و4NF يعالج الخصائص متعددة القيم المستقلة، و5NF نادر.",
+"الأكثر استخداماً في التطبيق هي 1NF و2NF و3NF."]},
+{t:"لغة SQL",s:[
+"SQL لغة الاستعلامات الهيكلية (Structured Query Language) للتعامل مع قواعد البيانات العلائقية.",
+"من مزاياها سهولة تعلمها، وتنفيذ عمليات معقدة بأوامر قليلة، ودعمها في معظم أنظمة قواعد البيانات.",
+"من عيوبها: صعوبة تعامل بعض المستخدمين مع تعقيدها وإخفاء قواعد العمل.",
+"DDL لتعريف البيانات: CREATE وALTER وDROP. و DML لمعالجتها: INSERT وUPDATE وDELETE وSELECT. و DCL للتحكم والصلاحيات.",
+"أنواع البيانات: INT للصحيحة، FLOAT للعشرية، VARCHAR للنصوص، DATE وDATETIME للتواريخ، BOOLEAN للمنطقية.",
+"إنشاء قاعدة: CREATE DATABASE وحذفها DROP DATABASE، وإنشاء جدول CREATE TABLE وتعديله ALTER TABLE وحذفه DROP TABLE.",
+"القيود: NOT NULL (لا تقبل فراغ)، IDENTITY (ترقيم تلقائي)، PRIMARY KEY، UNIQUE (بلا تكرار)، REFERENCES (مفتاح أجنبي).",
+"INSERT INTO للإضافة، UPDATE ... SET ... WHERE للتعديل، DELETE FROM ... WHERE للحذف، ودائماً ضع WHERE حتى لا تتأثر كل الصفوف.",
+"SELECT لاسترجاع البيانات: * لكل الحقول، AS لتسمية العمود، TOP لأول عدد من السجلات، LIKE للبحث بنمط (%)، ORDER BY للترتيب، ودوال التجميع."]},
+{t:"إنشاء جدول وإضافة حقول (Access)",s:[
+"Access برنامج بسيط لإدارة قواعد البيانات العلائقية، وفيه الجداول والاستعلامات والتقارير والنماذج.",
+"إنشاء جدول: جدول فارغ في طريقة ورقة البيانات، أو من قالب جدول معرّف مسبقاً، أو بعرض التصميم.",
+"يمكن ربط جدول بمصدر بيانات خارجي أو استيراده، أو إنشاؤه من خدمة ويب.",
+"في الجداول المرتبطة تتغير البيانات تلقائياً عند تغيرها في المصدر.",
+"المفتاح الأساسي: حقل (أو أكثر) قيمه فريدة لا تتكرر ولا تتغير، ويمكن تعيينه أو إزالته.",
+"إضافة حقول: بإدخال بيانات في عمود جديد، أو باستخدام قالب حقل، أو في عرض التصميم.",
+"خصائص الحقل: نوع البيانات، التنسيق، القيمة الافتراضية، وقواعد التحقق من صحة الإدخال.",
+"يمكن إعادة تسمية الحقل وتغيير نوع بياناته وتنسيقه مثل تاريخ/وقت."]},
+{t:"الاستعلامات (Access)",s:[
+"الاستعلام (Query) يسترجع من جدول أو أكثر البيانات المطلوبة فقط، ويجري عمليات حسابية عليها.",
+"فوائده: عرض معلومات محددة، وربط البيانات من عدة جداول، وتلخيصها.",
+"استعلام التحديد البسيط يُنشأ بمعالج الاستعلامات خطوة بخطوة.",
+"الاستعلام اليدوي: إضافة مصادر البيانات ← الصلات ← حقول الإخراج ← المعايير ← التلخيص ← عرض النتائج.",
+"الصلة (Join) تربط الجداول عبر حقل مشترك، وتُنشأ تلقائياً إن كانت العلاقة معرّفة.",
+"حقل الإخراج قد يكون حقلاً أو تعبيراً (ثوابت وعوامل حسابية).",
+"المعايير تحدد السجلات المعروضة، ويمكن وضع معايير على عدة حقول.",
+"التلخيص (الإجماليات) يحسب مجموعاً أو متوسطاً، ويُحفظ الاستعلام باسم ليعاد استخدامه."]},
+{t:"التقارير (Access)",s:[
+"التقرير (Report) يعرض البيانات وينظمها ويلخصها بشكل مناسب للطباعة والمراجعة.",
+"تقرير مجمّع سريع: يُنشأ بتحديد المصدر ثم أمر التقرير.",
+"معالج التقارير يتيح اختيار الحقول والتجميع والفرز والإجماليات خطوة بخطوة.",
+"الفرز بحقل واحد أو عدة حقول، تصاعدياً أو تنازلياً.",
+"التجميع حسب حقل (وله فاصل زمني للتواريخ) يظهر العلاقات بين المعلومات.",
+"الإجماليات: إجمالي لكل مجموعة وإجمالي كلي (مجموع، متوسط...).",
+"يمكن إضافة عنوان وتعديله، ومقاطع الرأس والتذييل، والإبقاء على المجموعة في صفحة واحدة.",
+"يمكن تغيير خيارات التجميع والفرز أو حذف مستوياتها."]},
+{t:"النماذج - الفورم (Access)",s:[
+"النموذج (Form) واجهة لإدخال البيانات وعرضها وتعديلها بشكل سهل بدلاً من ورقة البيانات.",
+"أنواعه: مفرد (سجل واحد)، مستمر (عدة سجلات)، ورقة بيانات، ومنقسم (نموذج وورقة بيانات معاً).",
+"النموذج الفرعي (Subform) نموذج داخل نموذج آخر يعرض بيانات جدول مرتبط بعلاقة واحد إلى متعدد.",
+"النموذج الرئيسي يعرض جانب «الواحد»، والفرعي يعرض جانب «المتعدد» مثل موظف وطلباته.",
+"إنشاء نموذج فرعي بالمعالج: اختيار الجداول والحقول وتحديد حقول الربط ثم إنهاء.",
+"أو في عرض التصميم بإضافة عنصر التحكم نموذج فرعي/تقرير فرعي.",
+"بعد الإضافة احفظ النموذج الرئيسي وتأكد من عمل الربط بشكل صحيح.",
+"أغلق الكائنات المفتوحة قبل التعديل على التصميم."]}];
+
+const TF=[
+[1,"قاعدة البيانات العلائقية تخزن البيانات في جداول مترابطة بعلاقات.",1,"هذا هو أساس النموذج العلائقي."],
+[1,"قاعدة البيانات اليدوية تعتمد على الحاسب فقط.",0,"اليدوية تعتمد على الأوراق والدفاتر والملفات."],
+[1,"من أهداف قواعد البيانات تقليل تكرار البيانات.",1,"أقل تكرار واتساق أكبر."],
+[1,"عزل البيانات عن التطبيق يعني ربط كل تطبيق ببنية التخزين.",0,"يعني استقلال البيانات عن التطبيقات."],
+[1,"العلاقة واحد إلى متعدد مثل قسم واحد وطلاب كثيرين.",1,"لكل أب أبناء كثيرون."],
+[1,"العلاقة متعدد إلى متعدد تُنفذ بمفتاح أجنبي واحد فقط دون جدول وسيط.",0,"تحتاج جدولاً وسيطاً يربط الجدولين."],
+[1,"المفتاح الأساسي PK يميز كل سجل في الجدول.",1,"قيمته فريدة لكل سجل."],
+[2,"التطبيع يقلل تكرار البيانات.",1,"وهذا يقلل حجم القاعدة."],
+[2,"الاعتماد الجزئي يعني اعتماد حقل على جزء من المفتاح الأساسي المركب.",1,"ويُعالج في 2NF."],
+[2,"الاعتماد الانتقالي يعني اعتماد حقل غير مفتاحي على حقل غير مفتاحي آخر.",1,"ويُعالج في 3NF."],
+[2,"الهدف من التطبيع زيادة تكرار البيانات.",0,"الهدف تقليل التكرار."],
+[2,"العلاقة في 2NF يجب أن تكون خالية من الاعتماد الجزئي.",1,"إضافة لكونها في 1NF."],
+[2,"4NF و5NF من أكثر أشكال التطبيع استخداماً.",0,"الأكثر استخداماً هي 1NF و2NF و3NF."],
+[2,"يعالج 4NF مشكلة الخصائص المتعددة القيم المستقلة.",1,"مثل موظف له عدة مشاريع وعدة سيارات."],
+[3,"SQL لغة استعلام هيكلية للتعامل مع قواعد البيانات العلائقية.",1,"اختصار Structured Query Language."],
+[3,"أمر CREATE TABLE ينتمي إلى DDL.",1,"لأنه يعرّف هيكل البيانات."],
+[3,"أمر INSERT ينتمي إلى DDL.",0,"INSERT من DML لمعالجة البيانات."],
+[3,"أمر DROP TABLE يحذف الجدول من القاعدة.",1,"يحذف الجدول وبياناته."],
+[3,"يُستخدم ALTER TABLE لتعديل بنية الجدول.",1,"مثل إضافة عمود جديد."],
+[3,"أمر DELETE بدون WHERE يحذف كل الصفوف.",1,"لذلك يجب استخدام الشرط بحذر."],
+[3,"الرمز * بعد SELECT يعني اختيار كل الحقول.",1,"بدل كتابة أسماء الأعمدة."],
+[3,"LIKE 'M%' تجلب القيم التي تنتهي بالحرف M.",0,"تجلب القيم التي تبدأ بـ M."],
+[4,"قيم المفتاح الأساسي في Access يجب أن تكون فريدة ولا تتغير.",1,"حتى يميز كل سجل."],
+[4,"يمكن إنشاء جدول من قالب جدول معرّف مسبقاً.",1,"القوالب تتضمن حقولاً جاهزة."],
+[4,"لا يمكن تغيير نوع بيانات حقل بعد إنشائه.",0,"يمكن تغييره من ورقة البيانات أو التصميم."],
+[4,"تتغير بيانات الجدول المرتبط عند تغيرها في المصدر.",1,"لأن الربط يشير للمصدر الأصلي."],
+[4,"يستحيل إضافة حقل جديد بعد إنشاء الجدول.",0,"يمكن إضافة حقول بعدة طرق."],
+[4,"يمكن تحديد قيمة افتراضية للحقل ضمن خصائصه.",1,"تظهر تلقائياً في السجلات الجديدة."],
+[4,"لا يمكن إزالة المفتاح الأساسي بعد تعيينه.",0,"يمكن إزالته من خصائص الجدول."],
+[5,"يسترجع الاستعلام البيانات المطلوبة من جدول أو أكثر.",1,"وهذه وظيفته الأساسية."],
+[5,"يمكن إنشاء استعلام باستخدام معالج الاستعلامات.",1,"يرشدك خطوة بخطوة."],
+[5,"أول خطوة في الاستعلام اليدوي هي عرض النتائج.",0,"الأولى إضافة مصادر البيانات."],
+[5,"الصلة (Join) تربط الجداول في الاستعلام عبر حقل مشترك.",1,"وتُنشأ تلقائياً إن وجدت علاقة."],
+[5,"يمكن استخدام تعبير حسابي كحقل إخراج.",1,"باستخدام ثوابت وعوامل حسابية."],
+[5,"المعايير تحدد السجلات التي تظهر في نتائج الاستعلام.",1,"ويمكن وضعها على عدة حقول."],
+[5,"لا يمكن حفظ الاستعلام باسم لإعادة استخدامه.",0,"يُحفظ باسم ويُعاد تشغيله."],
+[6,"التقرير مناسب لعرض البيانات وتلخيصها للطباعة.",1,"فهو تنسيق نهائي للعرض."],
+[6,"معالج التقارير يتيح التجميع والفرز والإجماليات.",1,"خطوة بخطوة."],
+[6,"لا يمكن التجميع في التقارير.",0,"التجميع من أهم ميزاتها."],
+[6,"يمكن فرز التقرير حسب أكثر من حقل.",1,"بترتيب الأولوية."],
+[6,"تُحسب الإجماليات للحقول الرقمية مثل المجموع والمتوسط.",1,"لكل مجموعة وإجمالي كلي."],
+[6,"لا يمكن تعديل عنوان التقرير بعد إنشائه.",0,"يمكن إضافة العنوان وتعديله."],
+[6,"يمكن حذف مستويات التجميع والفرز من التقرير.",1,"من خيارات التجميع والفرز."],
+[7,"النموذج الفرعي يعرض بيانات جدول مرتبط بعلاقة واحد إلى متعدد.",1,"مثل طلبات الموظف."],
+[7,"من أنواع النماذج: المفرد والمستمر وورقة البيانات والمنقسم.",1,"أربعة أنواع."],
+[7,"النموذج المنقسم يعرض النموذج وورقة البيانات معاً.",1,"ومن هنا اسمه منقسم."],
+[7,"النموذج المستمر يعرض سجلاً واحداً فقط.",0,"يعرض عدة سجلات."],
+[7,"النموذج الرئيسي يعرض جانب «الواحد» في العلاقة.",1,"والفرعي جانب المتعدد."],
+[7,"لا يمكن إنشاء نموذج فرعي باستخدام المعالج.",0,"يمكن بالمعالج أو بعرض التصميم."],
+[7,"بعد إضافة النموذج الفرعي يجب حفظ النموذج الرئيسي.",1,"للتأكد من حفظ الربط."]];
+
+const MC=[
+[1,"أي نوع من قواعد البيانات يخزن البيانات في جداول مترابطة؟",["الهرمية","العلائقية","اليدوية","الشبكية"],1,"العلائقية جداول وعلاقات."],
+[1,"أي مما يلي من خصائص قواعد البيانات الجيدة؟",["زيادة التكرار","ضعف الأمن","أقل تكرار واتساق","خلط البيانات بالتطبيق"],2,"أقل تكرار واتساق من خصائصها."],
+[1,"ما رمز علاقة واحد إلى متعدد؟",["1:1","N:M","0:0","1:N"],3,"واحد إلى متعدد 1:N."],
+[1,"أي مثال يمثل علاقة واحد إلى متعدد؟",["قسم واحد وطلاب كثيرون","طالب واحد وبطاقة واحدة","طلاب ومقررات كثيرة","لا شيء"],0,"القسم الواحد فيه طلاب كثيرون."],
+[1,"أي نموذج يصف الكيانات والعلاقات بينها؟",["نموذج الشبكة","نموذج الكيان والعلاقة (ER)","لغة DDL","نموذج يدوي"],1,"ER Model."],
+[1,"أي مفتاح يربط جدولاً بجدول آخر؟",["الفهرس","الحقل النصي","المفتاح الأجنبي","التعليق"],2,"الأجنبي FK يشير للمفتاح الأساسي."],
+[1,"في جدولي الأقسام والطلبة، ما المفتاح الأساسي في جدول الأقسام؟",["كود القسم","اسم الطالب","رقم القسم في الطلبة","لا يوجد"],0,"كود القسم PK."],
+[2,"ما المقصود بتطبيع البيانات؟",["حذف القاعدة","تحويل العلاقات لشكل طبيعي لتقليل التكرار","زيادة الجداول بلا سبب","نسخ البيانات"],1,"لتقليل التكرار والضوضاء."],
+[2,"من مشاكل البيانات غير المطبّعة:",["استهلاك التخزين ووقت الإدخال","سرعة الإدخال","قلة الأخطاء","صغر الحجم"],0,"التكرار يستهلك المساحة والوقت."],
+[2,"متى يحدث الاعتماد الجزئي؟",["حقل يعتمد على حقل غير مفتاحي","حقل يعتمد على جزء من المفتاح المركب","حقل فارغ","جدول بلا مفتاح"],1,"اعتماد على جزء من المفتاح."],
+[2,"أي شكل يعالج الاعتماد الجزئي؟",["1NF","2NF","3NF","4NF"],1,"2NF."],
+[2,"العلاقة في 3NF يجب ألا تحتوي:",["مفتاحاً أساسياً","جدولاً","اعتماداً انتقالياً","حقولاً"],2,"الاعتماد الانتقالي."],
+[2,"أي شكل يعالج الخصائص المتعددة القيم المستقلة؟",["4NF","1NF","2NF","3NF"],0,"4NF."],
+[2,"أي أشكال التطبيع هي الأكثر استخداماً؟",["4NF و5NF","BCNF فقط","1NF و2NF و3NF","0NF"],2,"الثلاثة الأولى."],
+[3,"أي أمر ينشئ قاعدة بيانات؟",["MAKE DB","CREATE DATABASE","NEW DATABASE","BUILD DATABASE"],1,"CREATE DATABASE."],
+[3,"أي أمر يضيف سجلاً جديداً للجدول؟",["INSERT INTO","UPDATE","SELECT","DROP"],0,"INSERT INTO ... VALUES."],
+[3,"أي أمر يعدّل بيانات موجودة؟",["INSERT","UPDATE","ALTER DB","LIKE"],1,"UPDATE ... SET."],
+[3,"أي أمر يحذف سجلات بشرط؟",["DROP TABLE","REMOVE","DELETE FROM ... WHERE","CUT"],2,"DELETE مع WHERE."],
+[3,"ماذا يعرض SELECT TOP 3 * FROM Employee؟",["آخر ثلاثة سجلات","أول ثلاثة سجلات","ثلاثة حقول","كل السجلات"],1,"أول ثلاثة سجلات."],
+[3,"أي نوع بيانات يناسب الأعداد الصحيحة؟",["VARCHAR","DATE","INT","BOOLEAN"],2,"INT."],
+[3,"أي قيد يمنع تكرار القيمة في العمود؟",["UNIQUE","NOT NULL","LIKE","ORDER BY"],0,"UNIQUE."],
+[3,"أي فئة تضم CREATE وALTER وDROP؟",["DML","DCL","SELECT","DDL"],3,"أوامر تعريف البيانات."],
+[4,"ما الحقل الذي يميز كل سجل في الجدول؟",["الحقل النصي","المفتاح الأساسي","التعليق","الفهرس"],1,"المفتاح الأساسي."],
+[4,"أي طريقة عرض تتيح تعديل خصائص الحقول بالتفصيل؟",["ورقة البيانات","عرض النموذج","عرض التصميم","عرض التقرير"],2,"عرض التصميم."],
+[4,"أي خاصية تعطي قيمة تظهر تلقائياً في السجل الجديد؟",["القيمة الافتراضية","التنسيق","الاسم","الوصف"],0,"القيمة الافتراضية."],
+[4,"متى تتغير بيانات جدول مرتبط بمصدر خارجي؟",["أبداً","عند تغيرها في المصدر","عند إغلاق Access","عند الطباعة"],1,"تعكس تغييرات المصدر."],
+[4,"أي طريقة عرض تعرض السجلات في صفوف وأعمدة؟",["ورقة البيانات","التصميم","التقرير","النموذج الفرعي"],0,"ورقة البيانات."],
+[4,"أي نوع بيانات يناسب تخزين التواريخ؟",["نص","رقم","تاريخ/وقت","نعم/لا"],2,"تاريخ/وقت."],
+[4,"أي طريقة لإضافة حقل جديد؟",["لا توجد","استخدام قالب حقل","حذف الجدول","إغلاق القاعدة"],1,"قالب حقل أو إدخال بيانات أو التصميم."],
+[5,"ما أول خطوة في الاستعلام اليدوي؟",["عرض النتائج","تحديد المعايير","إضافة مصادر البيانات","التلخيص"],2,"مصادر البيانات أولاً."],
+[5,"ما وظيفة معايير الاستعلام؟",["تحديد السجلات التي تظهر","حذف الجدول","تغيير الألوان","طباعة التقرير"],0,"تصفية السجلات."],
+[5,"ما الذي يربط الجداول في الاستعلام؟",["العنوان","الصلة (Join)","الفاصل","التذييل"],1,"الصلة."],
+[5,"حقل الإخراج الذي يعرض ناتج عملية حسابية يسمى:",["تعبير","مفتاح","فهرس","قالب"],0,"حقل تعبير."],
+[5,"أي أداة تنشئ استعلاماً خطوة بخطوة؟",["معالج التقارير","معالج الاستعلامات","التصميم الحر","لغة DCL"],1,"معالج الاستعلامات."],
+[5,"لحساب مجموع أو متوسط في الاستعلام نستخدم:",["التنسيق","الفرز","التلخيص (الإجماليات)","الحذف"],2,"التلخيص."],
+[5,"من فوائد الاستعلام:",["استرجاع معلومات محددة من عدة جداول","زيادة التكرار","حذف العلاقات","منع الحفظ"],0,"استرجاع بيانات محددة."],
+[6,"أي أداة تنشئ التقرير خطوة بخطوة؟",["معالج النماذج","معالج التقارير","معالج SQL","الفهرس"],1,"معالج التقارير."],
+[6,"ماذا يفعل التجميع في التقرير؟",["يحذف السجلات","يغير النوع","يجمع السجلات حسب حقل","يغلق التقرير"],2,"يجمعها في مجموعات."],
+[6,"أي عنصر يحسب مجموع حقل رقمي في التقرير؟",["إجمالي","عنوان","رأس","صلة"],0,"الإجمالي."],
+[6,"ماذا يحدد ترتيب الفرز؟",["لون الحقل","تصاعدي أو تنازلي","اسم التقرير","حجم الورق فقط"],1,"اتجاه الترتيب."],
+[6,"الاستخدام الأساسي للتقرير هو:",["إدخال البيانات","حذف الجداول","عرض وطباعة البيانات","إنشاء المفاتيح"],2,"عرض وطباعة."],
+[6,"يمكن فرز التقرير حسب:",["حقل واحد أو عدة حقول","حقلين فقط","لا يمكن الفرز","جدول واحد فقط"],0,"فرز متعدد."],
+[6,"أي مقطع يظهر أعلى كل مجموعة؟",["التذييل","الصلة","رأس المجموعة","الاستعلام"],2,"مقطع الرأس."],
+[7,"أي نموذج يعرض بيانات علاقة واحد إلى متعدد؟",["النموذج الفرعي","النموذج المفرد","ورقة البيانات","التقرير"],0,"النموذج الفرعي."],
+[7,"النموذج المنقسم يجمع بين:",["تقرير واستعلام","نموذج وورقة بيانات","جدولين","جدول وفهرس"],1,"نموذج وورقة بيانات."],
+[7,"أي نموذج يعرض عدة سجلات بتصميم متكرر؟",["المفرد","المنقسم","المستمر","الفرعي فقط"],2,"المستمر."],
+[7,"أي نموذج يعرض سجلاً واحداً في كل مرة؟",["المفرد","المستمر","ورقة البيانات","المنقسم"],0,"المفرد."],
+[7,"بماذا يرتبط النموذج الرئيسي بالفرعي؟",["بالألوان","بحقول الربط (العلاقة)","بالتقرير","بالعنوان"],1,"حقول الربط."],
+[7,"ما الذي نفعله بعد إضافة نموذج فرعي؟",["حذف النموذج","حفظ النموذج الرئيسي","إغلاق Access","تغيير النوع"],1,"حفظ الرئيسي."],
+[7,"أي عنصر تحكم يُضاف في عرض التصميم لإنشاء نموذج فرعي؟",["حقل نصي","زر","نموذج فرعي/تقرير فرعي","صورة"],2,"عنصر نموذج فرعي/تقرير فرعي."]];
+
+/* ===== الملخصات ===== */
+const $=s=>document.querySelector(s);
+let cur=0,ed=false;const KEY='sindal-edits';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const cards=$('#chCards');
+CH.forEach((c,i)=>{const b=document.createElement('button');b.className='ch tilt';b.innerHTML=`<span class="n">${i+1}</span><span>${c.t}</span>`;b.onclick=()=>showCh(i);cards.append(b)});
+function showCh(i){
+  cur=i;
+  [...cards.children].forEach((b,j)=>b.classList.toggle('on',j==i));
+  $('#chTitle').textContent='الفصل '+(i+1)+': '+CH[i].t;drawViz(i);
+  const l=$('#chList');l.contentEditable=false;l.innerHTML='';
+  (saved[i]||CH[i].s).forEach(t=>{const li=document.createElement('li');li.textContent=t;l.append(li)});
+}
+const VIZ=[
+[{h:'أنواع قواعد البيانات',i:[['يدوية','pill'],['علائقية','pill'],['غير علائقية','pill'],['هرمية','pill'],['شبكية','pill']]},
+ {h:'أنواع العلاقات',i:[['1:1','oval','واحد لواحد'],['1:N','oval','واحد لمتعدد'],['N:M','oval','متعدد لمتعدد']]},
+ {h:'خصائص قاعدة البيانات',i:[['جداول وعلاقات','rect'],['عزل البيانات','rect'],['أقل تكرار','rect'],['اتساق','rect'],['لغة استعلام','rect'],['أمن','rect']]}],
+[{h:'درجات التطبيع',f:1,i:[['0NF','oval','غير طبيعية'],['1NF','rect','بلا تكرار مجموعات'],['2NF','rect','بلا اعتماد جزئي'],['3NF','rect','بلا اعتماد انتقالي'],['BCNF / 4NF','oval','متقدمة']]},
+ {h:'أنواع الاعتماد',i:[['جزئي','diam','جزء من المفتاح'],['انتقالي','diam','حقل على حقل']]}],
+[{h:'أقسام SQL',i:[['DDL','rect','CREATE ALTER DROP'],['DML','rect','INSERT UPDATE DELETE SELECT'],['DCL','rect','صلاحيات']]},
+ {h:'القيود',i:[['NOT NULL','pill','بلا فراغ'],['IDENTITY','pill','ترقيم تلقائي'],['PRIMARY KEY','pill','مفتاح أساسي'],['UNIQUE','pill','بلا تكرار'],['REFERENCES','pill','مفتاح أجنبي']]},
+ {h:'جملة SELECT',f:1,i:[['SELECT','para','الحقول'],['FROM','rect','الجدول'],['WHERE','diam','الشرط'],['ORDER BY','rect','الترتيب']]}],
+[{h:'خطوات بناء الجدول',f:1,i:[['إنشاء الجدول','oval'],['المفتاح الأساسي','rect'],['إضافة الحقول','rect'],['خصائص الحقول','oval']]},
+ {h:'طرق إنشاء جدول',i:[['ورقة بيانات','pill'],['قالب جدول','pill'],['عرض التصميم','pill'],['ربط / استيراد','pill']]}],
+[{h:'مسار الاستعلام اليدوي',f:1,i:[['مصادر البيانات','oval'],['الصلات','rect'],['حقول الإخراج','para'],['المعايير','diam'],['التلخيص','rect'],['النتائج','oval']]}],
+[{h:'خطوات التقرير',f:1,i:[['اختيار الحقول','oval'],['التجميع','rect'],['الفرز','rect'],['الإجماليات','rect'],['العنوان','oval']]}],
+[{h:'أنواع النماذج',i:[['مفرد','pill','سجل واحد'],['مستمر','pill','عدة سجلات'],['ورقة بيانات','pill'],['منقسم','pill','نموذج + ورقة']]},
+ {h:'نموذج رئيسي ونموذج فرعي',f:1,i:[['رئيسي','rect','جانب الواحد'],['حقل ربط','diam'],['فرعي','rect','جانب المتعدد']]}]];
+const TIP=['💡 ميّز بين أنواع قواعد البيانات الخمسة، وافهم الفرق بين 1:1 و1:N و N:M بمثال.','💡 احفظ سلسلة درجات التطبيع، واربط كل درجة بالمشكلة التي تعالجها.','💡 اكتب أوامر SQL بيدك، فالتدريب أهم من الحفظ، وانتبه لـ WHERE.','💡 تخيّل الجدول كصفوف وأعمدة، وتذكر أن المفتاح الأساسي فريد لا يتغير.','💡 رتّب خطوات الاستعلام اليدوي في ذهنك من المصادر حتى النتائج.','💡 التقرير للعرض والطباعة: ركز على التجميع والفرز والإجماليات.','💡 افهم الفرق بين النموذج الرئيسي والفرعي، وأنواع النماذج الأربعة.'];
+let done={};try{done=JSON.parse(localStorage.getItem('sindal-done')||'{}')}catch(e){}
+function drawViz(i){
+  $('#chViz').innerHTML=VIZ[i].map(r=>`<div class="vr"><h4>${r.h}</h4><div class="fl">${r.i.map((x,k)=>(k&&r.f?'<span class="ar">←</span>':'')+`<div class="sh ${x[1]}">${x[0]}${x[2]?`<small>${x[2]}</small>`:''}</div>`).join('')}</div></div>`).join('');
+  $('#chTip').textContent=TIP[i];mark();
+}
+function mark(){
+  [...cards.children].forEach((b,j)=>b.classList.toggle('dn',!!done[j]));
+  const n=Object.keys(done).filter(k=>done[k]).length;
+  $('#prTx').textContent='📈 تقدمك: '+n+' من '+CH.length+' فصول'+(n==CH.length?' — مبروك، خلصت المنهج! 🏆':'');
+  $('#prBar').style.width=(n/CH.length*100)+'%';
+  $('#doneBtn').textContent=done[cur]?'✅ تمت مذاكرته (اضغط للإلغاء)':'☑️ ذاكرت هذا الفصل';
+}
+$('#doneBtn').onclick=()=>{done[cur]=!done[cur];try{localStorage.setItem('sindal-done',JSON.stringify(done))}catch(e){};mark()};
+$('#testBtn').onclick=()=>{fc=cur+1;$('#chSel').value=fc;draw();document.querySelector('.tab[data-s=bank]').click();scrollTo({top:0,behavior:'smooth'})};
+showCh(0);
+
+/* ===== التبويبات ===== */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x==t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==t.dataset.s));
+});
+
+/* ===== بنك الأسئلة ===== */
+const Q=[...TF.map((q,i)=>({id:'t'+i,type:'tf',ch:q[0],q:q[1],o:['صح','خطأ'],a:q[2]?0:1,e:q[3]})),
+         ...MC.map((q,i)=>({id:'m'+i,type:'mc',ch:q[0],q:q[1],o:q[2],a:q[3],e:q[4]}))];
+const ans={};let ft='all',fc=0;
+const types=[['all','الكل (100)'],['tf','صح وخطأ (50)'],['mc','اختيار من متعدد (50)']];
+types.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(k=='all'?' on':'');b.textContent=n;
+  b.onclick=()=>{ft=k;[...$('#typeBar').children].forEach(x=>x.classList.toggle('on',x==b));draw()};$('#typeBar').append(b)});
+$('#chSel').innerHTML='<option value="0">كل الفصول</option>'+CH.map((c,i)=>`<option value="${i+1}">الفصل ${i+1}: ${c.t}</option>`).join('');
+$('#chSel').onchange=e=>{fc=+e.target.value;draw()};
+$('#reset').onclick=()=>{for(const k in ans)delete ans[k];draw()};
+function draw(){
+  const L=Q.filter(q=>(ft=='all'||q.type==ft)&&(!fc||q.ch==fc));
+  const box=$('#qs');box.innerHTML='';
+  L.forEach((q,n)=>{
+    const d=document.createElement('div');d.className='q';
+    const m=document.createElement('div');m.className='meta';
+    m.innerHTML=`<span>${n+1}</span><span>الفصل ${q.ch}</span><span>${q.type=='tf'?'صح / خطأ':'اختيار من متعدد'}</span>`;
+    const h=document.createElement('h3');h.textContent=q.q;
+    const o=document.createElement('div');o.className='opts';
+    const ex=document.createElement('div');ex.className='ex';
+    q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{ans[q.id]=i;paint(q,d,o,ex);stats(L)};o.append(b)});
+    d.append(m,h,o,ex);box.append(d);paint(q,d,o,ex);
+  });
+  stats(L);
+}
+function paint(q,d,o,ex){
+  const a=ans[q.id];if(a===undefined)return;
+  d.classList.add('done');
+  [...o.children].forEach((b,i)=>{b.disabled=true;if(i==q.a)b.classList.add('ok');else if(i==a)b.classList.add('no')});
+  ex.textContent=(a==q.a?'✅ إجابة صحيحة. ':'❌ إجابة خاطئة. الصحيح: '+q.o[q.a]+'. ')+q.e;
+}
+function stats(L){
+  const A=L.filter(q=>ans[q.id]!==undefined),C=A.filter(q=>ans[q.id]==q.a).length;
+  $('#sT').textContent=L.length;$('#sA').textContent=A.length;$('#sC').textContent=C;
+  $('#sP').textContent=(A.length?Math.round(C/A.length*100):0)+'%';
+  $('#pg').style.width=(L.length?A.length/L.length*100:0)+'%';
+  const r=$('#res');
+  if(L.length&&A.length==L.length){const p=Math.round(C/L.length*100);
+    r.style.display='block';r.textContent=`🏆 درجتك ${C} من ${L.length} (${p}%) — `+(p>=85?'أسطورة العقرب! 🦂🔥':p>=60?'مستوى ممتاز، كمّل!':'راجع الملخصات وأعد المحاولة 💪')}
+  else r.style.display='none';
+}
+draw();
+
+/* ===== أنيميشن الرموز المتساقطة ===== */
+(()=>{
+  const cv=$('#rain'),x=cv.getContext('2d'),S=['SELECT','PK','FK','1:N','JOIN','NF','SQL','WHERE','{ }','0','1','TABLE','◇','▭','⬭'];
+  let W,H,P=[];
+  const fit=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.min(70,Math.floor(W/16));
+    P=Array.from({length:n},()=>mk(true))};
+  const mk=r=>({x:Math.random()*W,y:r?Math.random()*H:-30,v:.5+Math.random()*1.4,s:14+Math.random()*16,t:S[Math.random()*S.length|0],o:.12+Math.random()*.2,p:Math.random()*6,c:Math.random()<.5?'229,187,104':'201,151,63'});
+  addEventListener('resize',fit);fit();
+  const go=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1;
+  (function f(t){
+    x.clearRect(0,0,W,H);
+    P.forEach((q,i)=>{
+      if(go){q.y+=q.v;q.x+=Math.sin(t/900+q.p)*.4}
+      if(q.y>H+30)P[i]=mk(false);
+      x.font=`700 ${q.s}px monospace`;x.fillStyle=`rgba(${q.c},${q.o})`;x.fillText(q.t,q.x,q.y);
+    });
+    if(!document.hidden)requestAnimationFrame(f);else setTimeout(()=>requestAnimationFrame(f),500);
+  })(0);
+})();
+
+/* ===== تأثير 3D للكروت ===== */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+document.addEventListener('pointermove',e=>{
+  const t=e.target.closest&&e.target.closest('.tilt');
+  document.querySelectorAll('.tilt').forEach(c=>{if(c!==t)c.style.transform=''});
+  if(!t)return;const r=t.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+  t.style.transform=`rotateX(${-py*18}deg) rotateY(${px*18}deg) translateZ(10px)`;
+});
+document.addEventListener('pointerleave',()=>document.querySelectorAll('.tilt').forEach(c=>c.style.transform=''));
+</script>
+</body>
+</html>
